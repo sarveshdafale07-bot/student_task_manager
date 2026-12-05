@@ -5,7 +5,14 @@ app = Flask(__name__)
 app.secret_key = 'student_task_manager_secret_key'
 
 # Dashboard Page
+# Home Page - Redirect to Login
 @app.route('/')
+def home():
+    return redirect('/login')
+
+
+# Dashboard Page
+@app.route('/dashboard')
 def dashboard():
 
     # Create database connection
@@ -663,7 +670,7 @@ def login():
             session['username'] = username
 
             # Redirect to Dashboard
-            return redirect('/')
+            return redirect('/dashboard')
 
         else:
             # Show error message
